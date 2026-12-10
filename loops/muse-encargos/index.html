@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ocho encargos para Muse, listos para copiar · un loop de Looping</title>
+<meta name="description" content="Todo lo que viste en el Reel, con el encargo exacto para pedírselo a Muse. La guía se monta sola mientras bajas.">
+<meta property="og:title" content="Ocho encargos para Muse, listos para copiar">
+<meta property="og:description" content="La guía que se monta sola. Un loop de Looping.">
+<meta property="og:image" content="img/muse-espana.jpg">
+<meta name="theme-color" content="#0D1A2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#0D1A2B;--marino:#1E324D;--hondo:#132339;--teal:#2EC4B6;--ambar:#F2B84B;--niebla:#E8EDF2;--gris:#9FB0C3;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noche);color:var(--niebla);font-family:Montserrat,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{font-size:17px;line-height:1.55;font-weight:500;overflow-x:hidden}
+a{color:var(--teal);text-underline-offset:3px}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100%,560px);margin:0 auto;padding:0 22px}
+
+.barra{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(var(--noche) 30%,transparent)}
+.marca{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--niebla);text-decoration:none}
+.marca img{width:44px;height:auto}
+.progreso{position:fixed;left:0;top:0;height:3px;z-index:31;background:var(--teal);width:calc(var(--p,0)*100%);box-shadow:0 0 10px var(--teal)}
+@keyframes late{50%{opacity:.25}}
+
+/* Portada */
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.portada .foto{position:absolute;left:-6%;right:-6%;top:-4%;height:68%;background:url(img/muse-espana.jpg) 58% 30%/cover;transform:translate3d(calc(var(--gx,0)*-14px),calc(var(--gy,0)*-10px),0) scale(1.08);transition:transform .4s var(--ease);animation:respira 14s ease-in-out infinite alternate}
+@keyframes respira{to{scale:1.06}}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,26,43,.1) 0%,rgba(13,26,43,.15) 30%,rgba(13,26,43,.85) 56%,var(--noche) 64%)}
+.portada .wrap{position:relative;z-index:2;padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+.credito{position:absolute;z-index:2;right:12px;top:calc(64px + env(safe-area-inset-top));font-size:11px;color:rgba(232,237,242,.75);background:rgba(13,26,43,.5);padding:2px 8px;border-radius:6px}
+.loop{display:inline-block;font-size:14px;font-weight:700;color:var(--teal);margin-bottom:14px}
+h1{font-size:clamp(44px,13vw,68px);line-height:.98;font-weight:900;letter-spacing:-.035em;min-height:2em}
+h1 .n{color:var(--teal)}
+.entrada{margin-top:18px;font-size:18px;color:#C9D4E0;max-width:32ch}
+.baja{margin-top:28px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--gris)}
+.baja i{width:2px;height:34px;background:linear-gradient(var(--teal),transparent);animation:baja 1.6s infinite var(--ease);transform-origin:top}
+@keyframes baja{0%{scale:1 0}50%{scale:1 1}100%{scale:1 1;opacity:0}}
+
+.cap{position:relative;padding:72px 0 40px}
+.cap+.cap{border-top:1px solid rgba(159,176,195,.12)}
+.paso{font-size:14px;font-weight:800;color:var(--teal);margin-bottom:10px}
+h2{font-size:clamp(30px,8.6vw,42px);line-height:1.04;font-weight:900;letter-spacing:-.03em;margin-bottom:16px;min-height:1.04em}
+h3{font-size:19px;font-weight:800;line-height:1.25;margin-bottom:4px}
+p+p{margin-top:12px}
+.suave{color:var(--gris);font-size:15px}
+.ruta{font-weight:700;color:var(--niebla);background:rgba(46,196,182,.12);border-radius:6px;padding:1px 6px;white-space:nowrap}
+
+.js .rv{clip-path:inset(0 100% 0 0);position:relative}
+.js .rv.on{clip-path:inset(0 0 0 0);transition:clip-path .55s cubic-bezier(.6,0,.2,1)}
+.js .rv::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:var(--teal);box-shadow:0 0 14px var(--teal);opacity:0;pointer-events:none}
+.js .rv.on::after{animation:filo .55s cubic-bezier(.6,0,.2,1)}
+@keyframes filo{0%{opacity:1;right:100%}90%{opacity:1}100%{opacity:0;right:0}}
+.caret::after{content:"";display:inline-block;width:.08em;height:.9em;margin-left:.06em;background:var(--teal);vertical-align:-.08em;animation:late .8s infinite}
+
+.escena{perspective:1100px;margin:26px auto 30px;width:min(70%,270px)}
+.movil{position:relative;border-radius:38px;padding:9px;background:linear-gradient(145deg,#2A4466,#0F1E31);box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;transform:rotateX(calc(var(--gy,0)*-7deg + var(--sx,0)*1deg)) rotateY(calc(var(--gx,0)*9deg + var(--sy,0)*1deg));transition:transform .35s var(--ease)}
+.movil img{border-radius:30px;width:100%;aspect-ratio:580/1178;object-fit:cover;object-position:top}
+.movil::after{content:"";position:absolute;inset:9px;border-radius:30px;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 40%);pointer-events:none}
+.pie-img{font-size:11px;color:var(--gris);text-align:center;margin-top:10px}
+
+/* Índice: las ocho como chips */
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.indice a{font-size:14px;font-weight:700;color:var(--niebla);text-decoration:none;background:var(--hondo);border:1.5px solid rgba(159,176,195,.2);border-radius:99px;padding:8px 13px}
+.indice a.hecho{border-color:var(--teal);color:var(--teal)}
+
+/* Encargo: el chat de Muse donde el agente escribe y responde */
+.chat{margin:20px 0 14px;border-radius:24px;background:var(--hondo);border:1.5px solid rgba(159,176,195,.18);overflow:hidden}
+.chat-cab{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(159,176,195,.12);font-size:14px;font-weight:800}
+.chat-cab .pto{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.chat-cab span{margin-left:auto;font-size:12px;font-weight:700;color:var(--gris)}
+.cuerpo{padding:16px;display:grid;gap:12px}
+.yo{justify-self:end;max-width:92%;background:var(--teal);color:var(--noche);font-weight:700;border-radius:18px 18px 4px 18px;padding:12px 14px;min-height:48px;line-height:1.4}
+.yo .var{background:rgba(13,26,43,.16);border-radius:5px;padding:0 4px}
+.muse{max-width:94%;background:#1C3150;border-radius:18px 18px 18px 4px;padding:12px 14px;line-height:1.45;font-size:15.5px}
+.muse b{color:var(--teal)}
+.muse ul{list-style:none;margin-top:6px;display:grid;gap:4px}
+.muse li::before{content:"✓ ";color:var(--teal);font-weight:900}
+.pensando{display:inline-flex;gap:5px;padding:4px 0}
+.pensando i{width:7px;height:7px;border-radius:50%;background:var(--gris);animation:late 1s infinite}
+.pensando i:nth-child(2){animation-delay:.2s}.pensando i:nth-child(3){animation-delay:.4s}
+.js .muse{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s var(--ease)}
+.js .muse.on{opacity:1;transform:none}
+.sello{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--noche);background:var(--teal);border-radius:99px;padding:3px 10px;margin-top:8px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.muse.on .sello{transform:scale(1)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.copiar{font:inherit;font-size:14px;font-weight:800;color:var(--noche);background:var(--niebla);border:0;border-radius:99px;padding:10px 16px;cursor:pointer}
+.copiar.ok{background:var(--teal)}
+.necesita{font-size:13px;font-weight:700;color:var(--gris)}
+.necesita b{color:var(--niebla)}
+.truco{margin-top:14px;border-radius:16px;padding:12px 14px;background:rgba(242,184,75,.1);border-left:4px solid var(--ambar);font-size:15px}
+.truco b{color:var(--ambar)}
+
+/* Pasos de arranque */
+.pasos{list-style:none;position:relative;margin-top:22px}
+.pasos::before{content:"";position:absolute;left:19px;top:10px;bottom:30px;width:2px;background:rgba(159,176,195,.18)}
+.pasos li{position:relative;padding:0 0 24px 58px}
+.pasos li .n{position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--noche);border:2px solid #3A4E68;color:var(--gris);transition:all .35s}
+.pasos li.hecho .n{border-color:var(--teal);color:var(--noche);background:var(--teal)}
+
+.tetoca{margin:4px 0 18px;padding:16px 18px;border-radius:18px;background:var(--marino);font-weight:700;display:flex;gap:12px;align-items:center}
+.tetoca img{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--teal)}
+.fuentes{margin-top:30px;font-size:14px;color:var(--gris)}
+.fuentes ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+.final{padding:70px 0 calc(60px + env(safe-area-inset-bottom))}
+.final .gran{font-size:clamp(30px,9vw,42px);font-weight:900;line-height:1.05;letter-spacing:-.03em}
+.boton{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:16px 24px;border-radius:99px;background:var(--teal);color:var(--noche);font-weight:800;text-decoration:none;font-size:17px}
+.boton.sec{background:none;color:var(--teal);border:2px solid var(--teal);margin-left:6px}
+.legal{margin-top:34px;font-size:12px;color:#7B8EA4}
+
+#agente{position:fixed;left:0;top:0;z-index:40;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .3s}
+#agente.vivo{opacity:1}
+#agente .nucleo{position:absolute;inset:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(46,196,182,.25),0 0 24px var(--teal)}
+#agente .onda{position:absolute;inset:0;border-radius:50%;border:2px solid var(--teal);opacity:0}
+#agente.clic .onda{animation:onda .5s ease-out}
+@keyframes onda{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
+#agente .bocadillo{position:absolute;right:20px;top:-34px;white-space:nowrap;font-size:12px;font-weight:800;color:var(--noche);background:var(--teal);padding:4px 10px;border-radius:10px 10px 2px 10px;opacity:0;transform:translateY(4px);transition:all .25s}
+#agente.habla .bocadillo{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{clip-path:none}.js .muse{opacity:1;transform:none}
+  #agente{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progreso" id="progreso"></div>
+<header class="barra">
+  <a class="marca" href="https://www.instagram.com/loopingproject/" aria-label="Looping Project en Instagram"><img src="img/looping-logo.png" alt="" width="44" height="24">Looping Project</a>
+</header>
+<div id="agente" aria-hidden="true"><i class="onda"></i><i class="nucleo"></i><span class="bocadillo" id="bocadillo"></span></div>
+
+<main>
+<section class="portada" data-cap="portada">
+  <div class="foto" role="img" aria-label="Muse, la mascota de Meta, con una bandera de España"></div>
+  <span class="credito">Imagen: Meta</span>
+  <div class="wrap">
+    <span class="loop rv">Un loop de Looping · la guía de la parte 2</span>
+    <h1 id="titulo" aria-label="Ocho encargos para Muse, listos para copiar"><span class="n" id="t1">Ocho encargos</span> <span id="t2">para Muse, listos para copiar</span></h1>
+    <p class="entrada rv">Todo lo que viste en el Reel, con la frase exacta para pedírselo. Mira cómo se lo encarga el agente, copia y pega. Sube el volumen: suena.</p>
+    <div class="baja rv" aria-hidden="true"><i></i>Baja despacio</div>
+  </div>
+</section>
+
+<section class="cap" data-cap="arranque">
+  <div class="wrap">
+    <div class="paso rv">Antes del primer encargo</div>
+    <h2 data-escribe>Dos minutos de preparación</h2>
+    <div class="escena rv"><div class="movil"><img src="img/conectores.jpg" alt="Pantalla de conectores de la app de Muse" loading="lazy"></div><p class="pie-img">Imagen: Meta (App Store)</p></div>
+    <ol class="pasos" id="arranque">
+      <li class="rv"><span class="n">1</span><h3>Descarga la app de Muse</h3><p class="suave">La de Meta, en iOS o Android. También funciona en muse.ai y por WhatsApp. Ojo: hay otra app con un nombre parecido que no es de Meta. Es gratis y para mayores de 18.</p></li>
+      <li class="rv"><span class="n">2</span><h3>Conecta Instagram</h3><p class="suave"><span class="ruta">Ajustes › Conectores</span>. Es lo que le deja leer tus Reels guardados: recetas, viajes, restaurantes.</p></li>
+      <li class="rv"><span class="n">3</span><h3>Conecta solo lo que vayas a usar</h3><p class="suave">Calendario o correo, cuando un encargo lo pida. Antes de conectar el correo, lee la guía de la parte 3.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cap" data-cap="indice">
+  <div class="wrap">
+    <div class="paso rv">Los ocho del Reel</div>
+    <h2 data-escribe>Elige uno o déjale hacer</h2>
+    <nav class="indice rv" aria-label="Encargos">
+      <a href="#e1">Recetas</a><a href="#e2">Viajes</a><a href="#e3">Mesa</a><a href="#e4">Vuelos</a><a href="#e5">Piso</a><a href="#e6">Devolución</a><a href="#e7">Navidad</a><a href="#e8">WhatsApp</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ENCARGOS -->
+<section class="cap enc" data-cap="e" id="e1">
+  <div class="wrap">
+    <div class="paso rv">1 · Recetas</div>
+    <h2 data-escribe>Del Reel guardado a la lista de la compra</h2>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Instagram conectado</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="Busca en mis guardados de Instagram el Reel de la lasaña y hazme la lista de la compra para 4 personas, ordenada por pasillos del súper."></p>
+      <div class="muse"><b>Encontrado.</b> Lasaña de verduras, guardada en octubre.<ul><li>Frutería: calabacín, berenjena, cebolla</li><li>Lácteos: bechamel, mozzarella</li><li>Pasta: 12 láminas</li></ul><span class="sello">✓ Hecho</span></div></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar encargo</button><span class="necesita">Necesita: <b>Instagram</b></span></div>
+    <p class="truco rv"><b>Truco:</b> cambia «la lasaña» por cualquier plato que tengas guardado. Si no recuerdas cuál, pídele «mis recetas guardadas de este mes».</p>
+  </div>
+</section>
+
+<section class="cap enc" data-cap="e" id="e2">
+  <div class="wrap">
+    <div class="paso rv">2 · Viajes</div>
+    <h2 data-escribe>Tus Reels de viajes, convertidos en itinerario</h2>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Instagram conectado</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="Con los Reels de Lisboa que tengo guardados, móntame un itinerario de 3 días, día a día, y guárdalo como un espacio para tenerlo a mano."></p>
+      <div class="muse"><b>Itinerario listo</b>, en el espacio «Lisboa».<ul><li>Día 1: Alfama y el mirador que guardaste</li><li>Día 2: Belém y la pastelería del Reel</li><li>Día 3: LX Factory y atardecer</li></ul><span class="sello">✓ Hecho</span></div></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar encargo</button><span class="necesita">Necesita: <b>Instagram</b></span></div>
+    <p class="truco rv"><b>Truco:</b> los «espacios» son páginas que Muse mantiene al día: itinerarios, seguimientos o paneles. Pídele que lo actualice si guardas más Reels.</p>
+  </div>
+</section>
+
+<section class="cap enc" data-cap="e" id="e3">
+  <div class="wrap">
+    <div class="paso rv">3 · Mesa</div>
+    <h2 data-escribe>El restaurante que guardaste, reservado</h2>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Instagram conectado</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="Reserva mesa para 2 el sábado a las 21:00 en el restaurante de Madrid que guardé la semana pasada. Antes de confirmar, enséñame la reserva."></p>
+      <div class="muse"><b>Hay mesa</b> el sábado a las 21:00 para 2.<br>¿La confirmo?<span class="sello">Esperando tu sí</span></div></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar encargo</button><span class="necesita">Necesita: <b>Instagram</b> · reserva con OpenTable, socio de Muse</span></div>
+    <p class="truco rv"><b>Truco:</b> si el restaurante no está en OpenTable, Muse puede intentarlo en su web. Pídele siempre que te enseñe la reserva antes de confirmar.</p>
+  </div>
+</section>
+
+<section class="cap enc" data-cap="e" id="e4">
+  <div class="wrap">
+    <div class="paso rv">4 · Vuelos</div>
+    <h2 data-escribe>Vuelos vigilados, y aviso cuando bajan</h2>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Tarea en segundo plano</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="Vigila los vuelos Valencia–Roma del 14 al 18 de febrero y avísame si bajan de 120 € ida y vuelta. No compres nada sin preguntarme."></p>
+      <div class="muse"><b>Vigilando.</b> Ahora están a 146 €.<br>Te aviso en cuanto bajen de 120 €.<span class="sello">✓ En marcha</span></div></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar encargo</button><span class="necesita">Necesita: <b>nada</b> · eDreams es socio de Muse</span></div>
+    <p class="truco rv"><b>Truco:</b> las tareas largas siguen aunque cierres la app, y Muse vuelve cuando algo cambia o necesita tu aprobación.</p>
+  </div>
+</section>
+
+<section class="cap enc" data-cap="e" id="e5">
+  <div class="wrap">
+    <div class="paso rv">5 · Piso</div>
+    <h2 data-escribe>Piso buscado mientras duermes</h2>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Tarea en segundo plano</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="Busca en idealista y Fotocasa pisos de 2 habitaciones en Ruzafa por menos de 1.100 € y mándame cada mañana solo los nuevos."></p>
+      <div class="muse"><b>3 pisos nuevos</b> esta mañana.<ul><li>Ruzafa, 2 hab., 1.050 €</li><li>Ruzafa, 2 hab., 990 €, con terraza</li><li>Ruzafa, 2 hab., 1.100 €</li></ul><span class="sello">✓ Cada mañana</span></div></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar encargo</button><span class="necesita">Necesita: <b>nada</b> · idealista y Fotocasa son socios de Muse</span></div>
+    <p class="truco rv"><b>Truco:</b> buscar piso no es alquilarlo. Muse te trae los anuncios; las visitas y el contrato siguen siendo cosa tuya.</p>
+  </div>
+</section>
+
+<section class="cap enc" data-cap="e" id="e6">
+  <div class="wrap">
+    <div class="paso rv">6 · Devolución</div>
+    <h2 data-escribe>Tu devolución, negociada por ti</h2>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Navegador de Muse</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="Tengo que devolver las zapatillas del pedido del día 2. Abre la web de la tienda, inicia la devolución y pide el reembolso completo. Enséñame el mensaje antes de enviarlo."></p>
+      <div class="muse"><b>Devolución iniciada.</b> He preparado el mensaje pidiendo el reembolso completo.<br>¿Lo envío?<span class="sello">Esperando tu sí</span></div></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar encargo</button><span class="necesita">Necesita: <b>los datos del pedido</b></span></div>
+    <p class="truco rv"><b>Truco:</b> antes de enviar o comprar, Muse te pide permiso. Lee lo que va a mandar en tu nombre: ese sí es tuyo.</p>
+  </div>
+</section>
+
+<section class="cap enc" data-cap="e" id="e7">
+  <div class="wrap">
+    <div class="paso rv">7 · Navidad</div>
+    <h2 data-escribe>Compras de Navidad, sin dar tu tarjeta</h2>
+    <div class="escena rv"><div class="movil"><img src="img/aprobar.jpg" alt="Muse pide aprobación antes de pagar una compra" loading="lazy"></div><p class="pie-img">Imagen: Meta (App Store)</p></div>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Pago con PayPal o Link</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="Busca 3 regalos para mi hermana por menos de 40 €: le gusta correr y la fotografía. Cuando elija uno, cómpralo con PayPal y que llegue antes del 22."></p>
+      <div class="muse"><b>Tres opciones</b>: un cinturón de running, una correa de cámara de cuero y un libro de fotografía de calle.<br>¿Cuál compro?<span class="sello">Esperando tu sí</span></div></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar encargo</button><span class="necesita">Necesita: <b>PayPal</b> o <b>Link</b></span></div>
+    <p class="truco rv"><b>Truco:</b> con Link, Muse paga con una tarjeta de un solo uso y tu tarjeta real no se ve. En España también puede pagar con PayPal.</p>
+  </div>
+</section>
+
+<section class="cap enc" data-cap="e" id="e8">
+  <div class="wrap">
+    <div class="paso rv">8 · WhatsApp</div>
+    <h2 data-escribe>Que te escriba él cuando algo cambia</h2>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Por WhatsApp</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="Cuando haya novedades de los vuelos o de los pisos, avísame por WhatsApp con un resumen corto."></p>
+      <div class="muse"><b>Hecho.</b> Te escribiré por WhatsApp en cuanto algo cambie.<span class="sello">✓ Hecho</span></div></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar encargo</button><span class="necesita">Necesita: <b>WhatsApp</b></span></div>
+    <p class="truco rv"><b>Truco:</b> también puedes hablar con Muse directamente desde WhatsApp, sin abrir su app.</p>
+  </div>
+</section>
+
+<section class="cap" data-cap="tetoca">
+  <div class="wrap">
+    <div class="paso rv">Tu turno</div>
+    <h2 data-escribe>El noveno lo escribes tú</h2>
+    <p class="tetoca rv"><img src="img/loopy.jpg" alt="Loopy, el robot de Looping" width="52" height="52">El molde que funciona: qué quieres, con qué datos y cuándo te tiene que preguntar.</p>
+    <div class="chat rv"><div class="chat-cab"><i class="pto"></i>Muse<span>Tu encargo</span></div>
+      <div class="cuerpo"><p class="yo" data-texto="[Qué quieres que haga] con [qué datos o qué app]. Antes de [enviar / comprar / confirmar], enséñamelo."></p></div></div>
+    <div class="acciones rv"><button class="copiar">Copiar el molde</button></div>
+  </div>
+</section>
+
+<section class="cap" data-cap="fuentes">
+  <div class="wrap">
+    <div class="paso rv">De dónde sale cada encargo</div>
+    <p class="rv">Recetas, itinerarios, devoluciones, compras de Navidad, espacios, tareas que siguen solas, pagos con Link o PayPal y WhatsApp: los cuenta Meta en sus anuncios. OpenTable, eDreams, idealista y Fotocasa son socios de Muse que nombra Meta. Las respuestas de Muse de esta página son ejemplos: las suyas dependerán de lo que tengas guardado.</p>
+    <div class="fuentes rv">
+      <b>Fuentes</b>
+      <ul>
+        <li><a href="https://about.fb.com/es/news/2026/12/llega-a-espana-muse-el-agente-personal-de-ia-que-tu-controlas/">Meta, llegada de Muse a España (7-dic-2026)</a></li>
+        <li><a href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/">Meta, Muse en la UE (7-dic-2026)</a></li>
+        <li><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta, presentación de Muse (8-sep-2026)</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="gran rv">Mañana, parte 3: lo que nunca deberías conectarle.</p>
+    <a class="boton rv" href="https://www.instagram.com/loopingproject/">Seguir a @loopingproject</a>
+    <p class="legal">Looping Project no está relacionado con Meta. Imágenes de Muse: Meta. Guía actualizada el 10-dic-2026.</p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const doc = document.documentElement;
+  doc.classList.add('js');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const auto = !quieto;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let actual = null;
+  const fuera = (s) => { if (!s) return false; const r = s.getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight; };
+  const espera = (ms) => (actual && fuera(actual)) ? Promise.resolve() : new Promise((r) => setTimeout(r, ms));
+
+  /* Sonido (se abre con el primer toque) y vibración */
+  let ac, tocado = false;
+  const despierta = () => { tocado = true; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} };
+  ['pointerdown', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, despierta, { once: true, passive: true }));
+  function tic(f = 1400, d = .03, v = .05) {
+    try { if (!ac || ac.state !== 'running') return;
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.value = v;
+      g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+    } catch (e) {}
+  }
+  const vibra = (ms = 8) => { if (tocado && navigator.vibrate) navigator.vibrate(ms); };
+
+  /* El agente */
+  const ag = $('#agente'), boc = $('#bocadillo');
+  const situar = (x, y) => { ag.style.transform = `translate(${x}px,${y}px)`; };
+  situar(innerWidth - 40, innerHeight - 70);
+  async function ir(el, dx = .5, dy = .5) {
+    if (!auto || !el) return; const r = el.getBoundingClientRect();
+    if (r.bottom < 40 || r.top > innerHeight - 20) return;
+    ag.classList.add('vivo'); situar(r.left + r.width * dx, r.top + r.height * dy); await espera(520);
+  }
+  async function clic() { if (!auto) return; ag.classList.remove('clic'); void ag.offsetWidth; ag.classList.add('clic'); tic(); vibra(); await espera(160); }
+  async function di(t, ms = 900) { if (!auto) return; boc.textContent = t; ag.classList.add('habla'); await espera(ms); ag.classList.remove('habla'); }
+
+  async function escribe(el, vel = 24) {
+    const full = el.dataset.full ?? (el.dataset.full = el.textContent.trim() || el.dataset.texto || '');
+    if (!auto) { el.textContent = full; return; }
+    if (!el.hasAttribute('aria-label') && el.tagName === 'H2') el.setAttribute('aria-label', full);
+    el.textContent = ''; el.classList.add('caret');
+    const paso = Math.max(7, Math.min(vel, 900 / full.length));
+    for (let i = 1; i <= full.length; i++) { el.textContent = full.slice(0, i); if (i % 3 === 0) tic(2200, .012, .02); await espera(paso); }
+    el.textContent = full; el.classList.remove('caret');
+  }
+  const revela = async (el, ms = 130) => { if (!el) return; el.classList.add('on'); if (auto) await espera(ms); };
+
+  /* Textos de los encargos y botones de copiar */
+  $$('.yo').forEach((p) => { p.dataset.full = p.dataset.texto; if (!auto) p.textContent = p.dataset.texto; });
+  $$('.copiar').forEach((b) => b.addEventListener('click', async () => {
+    const t = $('.yo', b.closest('.wrap')).dataset.texto;
+    try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+    const o = b.textContent; b.textContent = 'Copiado. Pégalo en Muse'; b.classList.add('ok'); vibra(12); tic(880);
+    setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 2200);
+  }));
+
+  function completa(s) {
+    $$('.rv, .muse', s).forEach((e) => e.classList.add('on'));
+    $$('[data-escribe], .yo', s).forEach((e) => { if (e.dataset.full) e.textContent = e.dataset.full; e.classList.remove('caret'); });
+    $$('.pasos li', s).forEach((l) => l.classList.add('hecho'));
+    if (s.classList.contains('enc')) { const a = $(`.indice a[href="#${s.id}"]`); a && a.classList.add('hecho'); }
+  }
+
+  const montajes = {
+    async portada(s) {
+      const t1 = $('#t1'), t2 = $('#t2'); t1.dataset.full = t1.textContent; t2.dataset.full = t2.textContent; t1.textContent = ''; t2.textContent = '';
+      await espera(300); await escribe(t1, 45); await escribe(t2, 34);
+      for (const e of $$('.rv', s)) await revela(e, 150);
+      await di('Te lo encargo yo primero', 1100); situar(innerWidth - 40, innerHeight - 70);
+    },
+    async arranque(s) {
+      await revela($('.paso', s)); await escribe($('h2', s)); await revela($('.escena', s), 200);
+      for (const li of $$('.pasos li', s)) { await revela(li, 120); await ir($('.n', li)); await clic(); li.classList.add('hecho'); await espera(250); }
+    },
+    async indice(s) { await revela($('.paso', s)); await escribe($('h2', s)); await revela($('.indice', s)); },
+    async e(s) {
+      await revela($('.paso', s)); await escribe($('h2', s));
+      const chat = $('.chat', s); await revela(chat, 200);
+      const yo = $('.yo', chat); await ir(yo, .9, .9); await escribe(yo, 18); await clic();
+      const muse = $('.muse', chat);
+      if (muse) {
+        const tmp = document.createElement('div'); tmp.className = 'muse on'; tmp.innerHTML = '<span class="pensando"><i></i><i></i><i></i></span>';
+        muse.before(tmp); await espera(900); tmp.remove();
+        muse.classList.add('on'); tic(660, .08, .05); vibra(10);
+        const sello = $('.sello', muse); if (sello) await ir(sello); await di(sello && /sí/.test(sello.textContent) ? 'Me paro: te toca' : 'Hecho', 800);
+      }
+      for (const e of $$('.acciones, .truco, .escena', s)) await revela(e, 140);
+      const a = $(`.indice a[href="#${s.id}"]`); a && a.classList.add('hecho');
+    },
+    async tetoca(s) {
+      await revela($('.paso', s)); await escribe($('h2', s)); const t = $('.tetoca', s); await revela(t, 200); await ir(t, .1); await di('Ahora tú', 1100);
+      ag.classList.remove('vivo'); await revela($('.chat', s)); await escribe($('.yo', s), 16); await revela($('.acciones', s));
+    },
+    async fuentes(s) { for (const e of $$('.rv', s)) await revela(e, 180); },
+  };
+
+  const hechos = new Set(); let cola = Promise.resolve();
+  function montar(s) {
+    const k = s.id || s.dataset.cap; if (hechos.has(k)) return; hechos.add(k);
+    cola = cola.then(async () => {
+      actual = s;
+      if (auto && !fuera(s)) { try { await montajes[s.dataset.cap](s); } catch (e) {} }
+      actual = null; completa(s);
+    });
+  }
+  if (auto) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) montar(e.target); }), { threshold: .2 });
+    $$('[data-cap]').forEach((s) => io.observe(s));
+    $$('.final .rv').forEach((e) => new IntersectionObserver(([x], o) => { if (x.isIntersecting) { e.classList.add('on'); o.disconnect(); } }).observe(e));
+  } else $$('[data-cap]').forEach(completa);
+
+  /* Inclinación 360 y barra de progreso */
+  const inclina = (x, y) => { doc.style.setProperty('--gx', Math.max(-1, Math.min(1, x)).toFixed(3)); doc.style.setProperty('--gy', Math.max(-1, Math.min(1, y)).toFixed(3)); };
+  if (!quieto) {
+    addEventListener('deviceorientation', (e) => { if (e.gamma != null) inclina(e.gamma / 30, (e.beta - 45) / 40); }, { passive: true });
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') inclina(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+  }
+  const prog = $('#progreso');
+  addEventListener('scroll', () => {
+    prog.style.setProperty('--p', (scrollY / Math.max(1, doc.scrollHeight - innerHeight)).toFixed(4));
+    if (!quieto) $$('.movil').forEach((m) => { const r = m.getBoundingClientRect(); const c = (r.top + r.height / 2) / innerHeight - .5; m.style.setProperty('--sx', (c * -14).toFixed(2)); m.style.setProperty('--sy', (c * 8).toFixed(2)); });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
