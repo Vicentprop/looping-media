@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conecta Muse sin darle tu firma · un loop de Looping</title>
+<meta name="description" content="Guía paso a paso para conectar tu correo a Muse con el permiso justo. Se monta sola mientras bajas.">
+<meta property="og:title" content="Conecta Muse sin darle tu firma">
+<meta property="og:description" content="La guía que se monta sola. Un loop de Looping.">
+<meta property="og:image" content="img/muse-espana.jpg">
+<meta name="theme-color" content="#0D1A2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0D1A2B; --marino:#1E324D; --hondo:#132339; --teal:#2EC4B6; --ambar:#F2B84B; --niebla:#E8EDF2; --gris:#9FB0C3;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noche);color:var(--niebla);font-family:Montserrat,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{font-size:17px;line-height:1.55;font-weight:500;overflow-x:hidden}
+a{color:var(--teal);text-underline-offset:3px}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100%,560px);margin:0 auto;padding:0 22px}
+
+/* Barra */
+.barra{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(var(--noche) 30%,transparent)}
+.marca{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--niebla);text-decoration:none}
+.marca img{width:44px;height:auto}
+@keyframes late{50%{opacity:.25}}
+
+/* Portada */
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.portada .foto{position:absolute;left:-6%;right:-6%;top:-4%;height:68%;background:url(img/muse-espana.jpg) 58% 30%/cover;transform:translate3d(calc(var(--gx,0)*-14px),calc(var(--gy,0)*-10px),0) scale(1.08);transition:transform .4s var(--ease);animation:respira 14s ease-in-out infinite alternate}
+@keyframes respira{to{scale:1.06}}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,26,43,.1) 0%,rgba(13,26,43,.15) 30%,rgba(13,26,43,.85) 56%,var(--noche) 64%)}
+.portada .wrap{position:relative;z-index:2;padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+.credito{position:absolute;z-index:2;right:12px;top:calc(64px + env(safe-area-inset-top));font-size:11px;color:rgba(232,237,242,.75);background:rgba(13,26,43,.5);padding:2px 8px;border-radius:6px}
+.loop{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--teal);margin-bottom:14px}
+h1{font-size:clamp(44px,13vw,68px);line-height:.98;font-weight:900;letter-spacing:-.035em;min-height:3em}
+h1 .firma{display:block;position:relative;width:fit-content;color:var(--ambar)}
+.trazo{position:absolute;left:-4%;width:108%;top:48%;height:.4em;overflow:visible;pointer-events:none}
+.trazo path{fill:none;stroke:var(--niebla);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.listo .trazo path{transition:stroke-dashoffset .6s var(--ease)}
+.tachada .trazo path{stroke-dashoffset:0}
+.entrada{margin-top:18px;font-size:18px;color:#C9D4E0;max-width:30ch}
+.baja{margin-top:28px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--gris)}
+.baja i{width:2px;height:34px;background:linear-gradient(var(--teal),transparent);animation:baja 1.6s infinite var(--ease);transform-origin:top}
+@keyframes baja{0%{scale:1 0}50%{scale:1 1}100%{scale:1 1;opacity:0}}
+
+/* Capítulos */
+.cap{position:relative;padding:72px 0 40px}
+.cap+.cap{border-top:1px solid rgba(159,176,195,.12)}
+.paso{font-size:14px;font-weight:800;color:var(--teal);margin-bottom:10px}
+h2{font-size:clamp(30px,8.6vw,42px);line-height:1.04;font-weight:900;letter-spacing:-.03em;margin-bottom:16px;min-height:1.04em}
+h3{font-size:19px;font-weight:800;line-height:1.25;margin-bottom:4px}
+p+p{margin-top:12px}
+.suave{color:var(--gris);font-size:15px}
+.ruta{font-weight:700;color:var(--niebla);background:rgba(46,196,182,.12);border-radius:6px;padding:1px 6px;white-space:nowrap}
+
+/* «Se escribe»: barrido izquierda-derecha con borde teal, como una impresión */
+.js .rv{clip-path:inset(0 100% 0 0);position:relative}
+.js .rv.on{clip-path:inset(0 0 0 0);transition:clip-path .55s cubic-bezier(.6,0,.2,1)}
+.js .rv::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:var(--teal);box-shadow:0 0 14px var(--teal);opacity:0;pointer-events:none}
+.js .rv.on::after{animation:filo .55s cubic-bezier(.6,0,.2,1)}
+@keyframes filo{0%{opacity:1;right:100%}90%{opacity:1}100%{opacity:0;right:0}}
+.caret::after{content:"";display:inline-block;width:.08em;height:.9em;margin-left:.06em;background:var(--teal);vertical-align:-.08em;animation:late .8s infinite}
+
+/* Móvil real con inclinación */
+.escena{perspective:1100px;margin:26px auto 30px;width:min(78%,300px)}
+.movil{position:relative;border-radius:38px;padding:9px;background:linear-gradient(145deg,#2A4466,#0F1E31);box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;transform:rotateX(calc(var(--gy,0)*-7deg + var(--sx,0)*1deg)) rotateY(calc(var(--gx,0)*9deg + var(--sy,0)*1deg));transition:transform .35s var(--ease)}
+.movil img{border-radius:30px;width:100%;aspect-ratio:580/1178;object-fit:cover;object-position:top}
+.movil::after{content:"";position:absolute;inset:9px;border-radius:30px;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 40%);pointer-events:none}
+.pie-img{font-size:11px;color:var(--gris);text-align:center;margin-top:10px}
+.marco{perspective:1100px;margin:24px 0 8px}
+.pantalla{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -24px rgba(0,0,0,.8);transform:rotateX(calc(var(--gy,0)*-5deg)) rotateY(calc(var(--gx,0)*6deg));transition:transform .35s var(--ease)}
+.pantalla video{width:100%;aspect-ratio:1080/608;object-fit:cover}
+
+/* Interruptores */
+.mandos-perm{display:grid;gap:12px;margin:22px 0 14px}
+.perm{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--hondo);border:1.5px solid rgba(159,176,195,.2);border-radius:20px;padding:16px;cursor:pointer;transition:border-color .25s,background .25s}
+.perm .tx{flex:1}
+.perm .tx span{display:block;font-size:14px;color:var(--gris);margin-top:2px}
+.sw{flex:none;width:58px;height:34px;border-radius:99px;background:#33465E;position:relative;transition:background .25s}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .3s var(--ease);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.perm[aria-checked="true"]{border-color:var(--teal);background:rgba(46,196,182,.08)}
+.perm[aria-checked="true"] .sw{background:var(--teal)}
+.perm[aria-checked="true"] .sw::after{transform:translateX(24px)}
+#sw-enviar[aria-checked="true"]{border-color:var(--ambar);background:rgba(242,184,75,.08)}
+#sw-enviar[aria-checked="true"] .sw{background:var(--ambar)}
+.veredicto{min-height:84px;border-radius:20px;padding:16px 18px;font-weight:700;font-size:18px;line-height:1.35;background:rgba(46,196,182,.12);border-left:5px solid var(--teal);transition:background .3s,border-color .3s}
+.veredicto.aviso{background:rgba(242,184,75,.12);border-left-color:var(--ambar)}
+
+/* La regla: frase que se enciende palabra a palabra */
+.regla{font-size:clamp(32px,9.4vw,46px);line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.regla span{color:#3A4E68;transition:color .35s}
+.regla span.luz{color:var(--niebla)}
+.regla span.luz.k{color:var(--teal)}
+.regla span.luz.a{color:var(--ambar)}
+
+/* Ajustes */
+.ajustes{margin:24px 0 8px;border-radius:22px;background:var(--hondo);border:1.5px solid rgba(159,176,195,.18);overflow:hidden}
+.aj{padding:18px}
+.aj+.aj{border-top:1px solid rgba(159,176,195,.14)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;border-radius:14px;background:#0C1828;position:relative}
+.seg button{position:relative;z-index:1;font:inherit;font-size:14px;font-weight:700;padding:10px 6px;border:0;border-radius:11px;background:none;color:var(--gris);cursor:pointer;transition:color .3s}
+.seg button[aria-pressed="true"]{color:var(--noche)}
+.seg .ficha{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:11px;background:var(--gris);transition:transform .4s var(--ease),background .3s}
+.seg.der .ficha{transform:translateX(calc(100% + 4px));background:var(--teal)}
+.fila{display:flex;align-items:center;gap:14px;margin-top:12px}
+.fila .tx{flex:1;font-size:15px;color:var(--gris)}
+.aj .perm{padding:0;border:0;background:none;width:auto}
+
+/* Pasos (sí es una secuencia) */
+.pasos{list-style:none;position:relative;margin-top:22px}
+.pasos::before{content:"";position:absolute;left:19px;top:10px;bottom:30px;width:2px;background:rgba(159,176,195,.18)}
+.pasos .hilo{position:absolute;left:19px;top:10px;width:2px;height:0;background:var(--teal);box-shadow:0 0 10px var(--teal);transition:height .6s var(--ease)}
+.pasos li{position:relative;padding:0 0 26px 58px}
+.pasos li.hilo{position:absolute;padding:0}
+.pasos li .n{position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--noche);border:2px solid #3A4E68;color:var(--gris);transition:all .35s}
+.pasos li.hecho .n{border-color:var(--teal);color:var(--noche);background:var(--teal)}
+
+/* El sí */
+.opciones{display:grid;gap:8px;margin:22px 0}
+.op{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--hondo);border:1.5px solid rgba(159,176,195,.16);transition:border-color .2s,background .3s}
+.op b{font-weight:800}
+.op span{font-size:13px;font-weight:700;color:var(--gris);text-align:right}
+.op.mira{border-color:rgba(232,237,242,.6)}
+.op.mejor{border-color:var(--teal);background:rgba(46,196,182,.12)}
+.op.mejor span{color:var(--teal)}
+.op.peligro span{color:var(--ambar)}
+.truco{border-radius:20px;padding:18px;background:linear-gradient(135deg,rgba(242,184,75,.16),rgba(242,184,75,.04));border:1.5px solid rgba(242,184,75,.4)}
+.truco b{color:var(--ambar)}
+
+/* Revisa */
+.lista{display:grid;gap:18px;margin-top:22px}
+.item{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(46,196,182,.12)}
+.ico svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ojo{margin-top:24px;padding:16px 18px;border-radius:18px;background:rgba(242,184,75,.1);border-left:5px solid var(--ambar);font-weight:600}
+
+/* Te toca */
+.tetoca{margin:4px 0 18px;padding:16px 18px;border-radius:18px;background:var(--marino);font-weight:700;display:flex;gap:12px;align-items:center}
+.tetoca img{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--teal)}
+.preguntas{display:grid;gap:10px;margin-top:8px}
+.pq{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--hondo);border:1.5px solid rgba(159,176,195,.16);cursor:pointer;transition:border-color .25s,background .25s}
+.pq input{position:absolute;opacity:0;pointer-events:none}
+.pq .cb{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #4A5E78;display:grid;place-items:center;transition:all .25s;margin-top:1px}
+.pq .cb svg{width:16px;height:16px;stroke:var(--noche);stroke-width:3.4;fill:none;opacity:0;transform:scale(.4);transition:all .25s var(--ease)}
+.pq:has(input:checked){border-color:var(--teal);background:rgba(46,196,182,.08)}
+.pq:has(input:checked) .cb{background:var(--teal);border-color:var(--teal)}
+.pq:has(input:checked) .cb svg{opacity:1;transform:none}
+.pq:has(input:focus-visible){outline:3px solid var(--ambar);outline-offset:3px}
+.pq b{display:block;font-weight:800}
+.pq .tx span{font-size:14px;color:var(--gris)}
+.cuenta{margin-top:16px;min-height:26px;font-weight:800;color:var(--teal)}
+
+/* Lo que sabemos */
+.certeza{display:grid;gap:14px;margin-top:22px}
+.cz{padding:18px 18px 18px 22px;border-radius:18px;background:var(--hondo);position:relative;overflow:hidden}
+.cz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+.cz.c3::before{background:var(--teal)}
+.cz.c2::before{background:var(--gris)}
+.cz.c1::before{background:var(--ambar)}
+.cz h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cz h3 i{display:flex;gap:4px}
+.cz h3 i u{width:9px;height:9px;border-radius:50%;background:#33465E}
+.cz.c3 h3 i u{background:var(--teal)}
+.cz.c2 h3 i u:nth-child(-n+2){background:var(--gris)}
+.cz.c1 h3 i u:first-child{background:var(--ambar)}
+.cz p{font-size:15px;color:#C9D4E0;margin-top:6px}
+.fuentes{margin-top:30px;font-size:14px;color:var(--gris)}
+.fuentes ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+
+/* Final */
+.final{padding:70px 0 calc(60px + env(safe-area-inset-bottom))}
+.final .gran{font-size:clamp(30px,9vw,42px);font-weight:900;line-height:1.05;letter-spacing:-.03em}
+.boton{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:16px 24px;border-radius:99px;background:var(--teal);color:var(--noche);font-weight:800;text-decoration:none;font-size:17px}
+.legal{margin-top:34px;font-size:12px;color:#7B8EA4}
+
+/* El agente: el cursor que monta la guía */
+#agente{position:fixed;left:0;top:0;z-index:40;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .3s}
+#agente.vivo{opacity:1}
+#agente .nucleo{position:absolute;inset:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(46,196,182,.25),0 0 24px var(--teal)}
+#agente .onda{position:absolute;inset:0;border-radius:50%;border:2px solid var(--teal);opacity:0}
+#agente.clic .onda{animation:onda .5s ease-out}
+@keyframes onda{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
+#agente .bocadillo{position:absolute;right:20px;top:-34px;white-space:nowrap;font-size:12px;font-weight:800;color:var(--noche);background:var(--teal);padding:4px 10px;border-radius:10px 10px 2px 10px;opacity:0;transform:translateY(4px);transition:all .25s}
+#agente.habla .bocadillo{opacity:1;transform:none}
+.progreso{position:fixed;left:0;top:0;height:3px;z-index:31;background:var(--teal);width:calc(var(--p,0)*100%);box-shadow:0 0 10px var(--teal)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{clip-path:none}
+  #agente{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progreso" id="progreso"></div>
+<header class="barra">
+  <a class="marca" href="https://www.instagram.com/loopingproject/" aria-label="Looping Project en Instagram">
+    <img src="img/looping-logo.png" alt="" width="44" height="24">
+    Looping Project
+  </a>
+</header>
+<div id="agente" aria-hidden="true"><i class="onda"></i><i class="nucleo"></i><span class="bocadillo" id="bocadillo"></span></div>
+
+<main>
+<section class="portada" data-cap="portada">
+  <div class="foto" role="img" aria-label="Muse, la mascota de Meta, con una bandera de España"></div>
+  <span class="credito">Imagen: Meta</span>
+  <div class="wrap">
+    <span class="loop rv">Un loop de Looping · la guía de la parte 2</span>
+    <h1 id="titulo" aria-label="Conecta Muse sin darle tu firma"><span id="t1">Conecta Muse sin darle</span> <span class="firma"><span id="t2">tu firma</span><svg class="trazo" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 25 2, 50 9, 98 3"/></svg></span></h1>
+    <p class="entrada rv">Esta guía se monta sola mientras bajas, como lo haría un agente. Sube el volumen: suena.</p>
+    <div class="baja rv" aria-hidden="true"><i></i>Baja despacio</div>
+  </div>
+</section>
+
+<section class="cap" data-cap="permisos">
+  <div class="wrap">
+    <div class="paso rv">Lo primero</div>
+    <h2 data-escribe>Leer no es enviar</h2>
+    <p class="rv">Muse puede ordenarte el correo. Para eso le basta con leerlo. Mira qué cambia con cada permiso:</p>
+    <div class="escena rv"><div class="movil"><img src="img/conectores.jpg" alt="Pantalla de conectores de la app de Muse: Gmail, Google Calendar y otras apps" loading="lazy"></div><p class="pie-img">Imagen: Meta (App Store)</p></div>
+    <div class="mandos-perm" role="group" aria-label="Simulación de permisos">
+      <button class="perm rv" role="switch" aria-checked="false" id="sw-leer"><span class="tx"><b>Leer tu correo</b><span>Buscar, resumir, avisarte de lo importante</span></span><i class="sw" aria-hidden="true"></i></button>
+      <button class="perm rv" role="switch" aria-checked="false" id="sw-enviar"><span class="tx"><b>Enviar en tu nombre</b><span>Escribir y mandar correos como si fueras tú</span></span><i class="sw" aria-hidden="true"></i></button>
+    </div>
+    <div class="veredicto rv" id="veredicto" aria-live="polite"></div>
+    <p class="suave rv" style="margin-top:10px">Es una simulación. Los permisos de verdad se eligen en la app.</p>
+  </div>
+</section>
+
+<section class="cap" data-cap="regla">
+  <div class="wrap">
+    <div class="paso rv">La regla, en una frase</div>
+    <p class="regla" id="regla" aria-label="Dale a Muse el permiso que pide el encargo. Para ordenar, mirar. Para enviar, ya lo decidirás tú cada vez."></p>
+    <p class="rv" style="margin-top:22px">Meta lo dice así en su blog de seguridad: cuando el servicio lo permite, Muse separa el acceso de lectura del de escritura. Y antes de enviar un correo o comprar, te pide el visto bueno.</p>
+    <p class="rv">El problema es que ese sí se da en dos segundos, con prisa. El freno de verdad está antes: en el permiso que le das al conectar.</p>
+  </div>
+</section>
+
+<section class="cap" data-cap="ajustes">
+  <div class="wrap">
+    <div class="paso rv">Antes de conectar nada</div>
+    <h2 data-escribe>Dos ajustes, treinta segundos</h2>
+    <div class="ajustes rv">
+      <div class="aj">
+        <h3>Haz que te pregunte siempre</h3>
+        <p class="suave">Ve a <span class="ruta">Ajustes › Permisos › Conectores</span>. Por defecto viene «Preguntar para algunas acciones».</p>
+        <div class="seg" id="seg" role="group" aria-label="Cuándo te pregunta"><i class="ficha" aria-hidden="true"></i><button aria-pressed="true" id="seg-a">Algunas acciones</button><button aria-pressed="false" id="seg-b">Preguntar siempre</button></div>
+      </div>
+      <div class="aj">
+        <h3>Decide si tus chats entrenan a Meta</h3>
+        <p class="suave">En <span class="ruta">Ajustes › Controles de datos</span> está la opción de ayudar a mejorar sus modelos, activada de serie. Meta dice que no usa tus correos ni tus mensajes privados para entrenar.</p>
+        <div class="fila"><span class="tx">Ayudar a mejorar los modelos de IA</span><button class="perm" role="switch" aria-checked="true" id="sw-mejorar" aria-label="Ayudar a mejorar los modelos de IA"><i class="sw" aria-hidden="true"></i></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cap" data-cap="pasos">
+  <div class="wrap">
+    <div class="paso rv">Paso a paso</div>
+    <h2 data-escribe>Conecta el correo</h2>
+    <div class="marco rv"><div class="pantalla"><video src="vid/conectar.mp4" muted playsinline loop preload="metadata" aria-label="Vídeo de Meta: Muse conectando apps"></video></div></div>
+    <p class="pie-img rv" style="text-align:left">Vídeo: Meta</p>
+    <ol class="pasos" id="pasos">
+      <li class="rv"><span class="n">1</span><h3>Abre los conectores</h3><p class="suave"><span class="ruta">Ajustes › Conectores</span>. También puedes escribirle «Conecta mi Gmail» en el chat.</p></li>
+      <li class="rv"><span class="n">2</span><h3>Pulsa «Conectar» junto a tu correo</h3><p class="suave">Lee la pantalla que te enseña qué podrá hacer. Gmail está confirmado; Outlook aparece en algunas guías.</p></li>
+      <li class="rv"><span class="n">3</span><h3>Inicia sesión con tu cuenta</h3><p class="suave">Google te enseñará a qué da acceso. Si te ofrece solo lectura, quédate ahí.</p></li>
+      <li class="rv"><span class="n">4</span><h3>Pruébalo con un encargo de leer</h3><p class="suave">«Ordéname la bandeja y dime qué es urgente». Si para eso te pide permiso de enviar, algo no cuadra: deniégalo.</p></li>
+      <li class="hilo" id="hilo" aria-hidden="true"></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cap" data-cap="si">
+  <div class="wrap">
+    <div class="paso rv">Cuando te pida el sí</div>
+    <h2 data-escribe>Elige bien en dos segundos</h2>
+    <div class="escena rv"><div class="movil"><img src="img/aprobar.jpg" alt="Pantalla de Muse pidiendo aprobación para una compra, con los botones Denegar y Permitir" loading="lazy"></div><p class="pie-img">Imagen: Meta (App Store)</p></div>
+    <p class="rv">Muse te enseña lo que va a hacer y espera. Estas son las respuestas que te ofrece:</p>
+    <div class="opciones">
+      <div class="op rv"><b>Permitir una vez</b><span>la mejor para enviar</span></div>
+      <div class="op rv"><b>Permitir para esta tarea</b><span>solo si la tarea es corta</span></div>
+      <div class="op rv"><b>Permitir para este sitio</b><span>con cuidado</span></div>
+      <div class="op rv peligro"><b>Permitir siempre</b><span>ya no hay freno</span></div>
+      <div class="op rv"><b>Denegar</b><span>si no lo esperabas</span></div>
+    </div>
+    <p class="truco rv"><b>Truco de lunes a las ocho:</b> si no sabes por qué te lo pide, la respuesta es denegar. Siempre puedes repetir el encargo.</p>
+  </div>
+</section>
+
+<section class="cap" data-cap="revisa">
+  <div class="wrap">
+    <div class="paso rv">Después</div>
+    <h2 data-escribe>Revisa y corta cuando quieras</h2>
+    <div class="lista">
+      <div class="item rv"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><div><h3>Mira qué ha hecho</h3><p class="suave">El registro de actividad guarda cada acción y cada permiso que has aprobado. Las primeras semanas, ábrelo de vez en cuando.</p></div></div>
+      <div class="item rv"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 17v.5M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="12" r="9"/></svg></span><div><h3>Pregúntale qué tiene</h3><p class="suave">«¿A qué tienes acceso?» Meta lo propone tal cual.</p></div></div>
+      <div class="item rv"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3a3 3 0 0 1-4-4l3-3M15 9l3-3a3 3 0 0 1 4 4l-3 3M8 8l8 8"/></svg></span><div><h3>Desconecta lo que no uses</h3><p class="suave"><span class="ruta">Ajustes › Conectores › Desconectar</span>. Y por si acaso, quita también el acceso desde tu cuenta de Google, en <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</p></div></div>
+      <div class="item rv"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><div><h3>Borra lo que recuerda</h3><p class="suave">Pídele que olvide un tema o una persona, o edita su memoria. Para empezar de cero, en <span class="ruta">Ajustes › Controles de datos</span> está «Restablecer Muse», que borra el historial, los archivos y las tareas.</p></div></div>
+    </div>
+    <p class="ojo rv">Ojo: desconectar no borra lo que Muse ya leyó. Lo que haya usado puede seguir en su memoria y en tu historial hasta que lo borres.</p>
+  </div>
+</section>
+
+<section class="cap" data-cap="preguntas">
+  <div class="wrap">
+    <div class="paso rv">Para Muse, ChatGPT y la próxima que llegue</div>
+    <h2 data-escribe>Cinco preguntas antes de dejar entrar a una app en tu correo</h2>
+    <p class="tetoca rv" id="tetoca"><img src="img/loopy.jpg" alt="Loopy, el robot de Looping" width="52" height="52">Aquí el agente se para. Estas las respondes tú.</p>
+    <div class="preguntas" id="check">
+      <label class="pq rv"><input type="checkbox"><i class="cb"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-9"/></svg></i><span class="tx"><b>¿Para este encargo le basta con leer?</b><span>Ordenar, resumir y buscar no piden enviar.</span></span></label>
+      <label class="pq rv"><input type="checkbox"><i class="cb"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-9"/></svg></i><span class="tx"><b>¿Puede enviar o pagar sin preguntarme?</b><span>Si es que sí, que sea porque tú lo has elegido.</span></span></label>
+      <label class="pq rv"><input type="checkbox"><i class="cb"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-9"/></svg></i><span class="tx"><b>¿Cuánto dura el permiso que le doy?</b><span>Una vez, una tarea o para siempre no son lo mismo.</span></span></label>
+      <label class="pq rv"><input type="checkbox"><i class="cb"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-9"/></svg></i><span class="tx"><b>¿Dónde veo lo que ha hecho en mi nombre?</b><span>Sin registro, no hay forma de revisarlo.</span></span></label>
+      <label class="pq rv"><input type="checkbox"><i class="cb"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-9"/></svg></i><span class="tx"><b>¿Cómo la desconecto y qué se queda guardado?</b><span>Quitar el acceso y borrar los datos son dos pasos distintos.</span></span></label>
+    </div>
+    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="cap" data-cap="certeza">
+  <div class="wrap">
+    <div class="paso rv">Sin adornos</div>
+    <h2 data-escribe>Lo que sabemos y lo que no</h2>
+    <div class="certeza">
+      <div class="cz c3 rv"><h3>Lo dice Meta <i aria-hidden="true"><u></u><u></u><u></u></i></h3><p>Muse separa leer de escribir cuando el servicio lo permite, pide tu aprobación antes de enviar o comprar, ignora los códigos de un solo uso y los enlaces para cambiar la contraseña de tu correo, y no comparte tus conversaciones con su publicidad. Es gratis y para mayores de 18.</p></div>
+      <div class="cz c2 rv"><h3>Lo cuentan las guías <i aria-hidden="true"><u></u><u></u><u></u></i></h3><p>Los nombres de los menús y botones salen de guías publicadas tras el lanzamiento. En la app en español pueden llamarse un poco distinto.</p></div>
+      <div class="cz c1 rv"><h3>Nadie lo ha aclarado <i aria-hidden="true"><u></u><u></u><u></u></i></h3><p>Si en España la pantalla de conectar el correo ofrece «solo leer» igual que en EE. UU. Meta no lo detalla en su anuncio europeo. Si tu app no te lo ofrece, apóyate en «Preguntar siempre» y en «Permitir una vez».</p></div>
+    </div>
+    <div class="fuentes rv">
+      <b>Fuentes</b>
+      <ul>
+        <li><a href="https://about.fb.com/es/news/2026/12/llega-a-espana-muse-el-agente-personal-de-ia-que-tu-controlas/">Meta, llegada de Muse a España (7-dic-2026)</a></li>
+        <li><a href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/">Meta, Muse en la UE (7-dic-2026)</a></li>
+        <li><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta, presentación de Muse (8-sep-2026)</a></li>
+        <li><a href="https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/">Meta, «Muse does the work, you stay in control» (23-nov-2026)</a></li>
+        <li><a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse">Meta, seguridad de Muse (blog)</a></li>
+        <li>Guías de uso: DataCamp, Top5Apps y AI Agents Library; MuyComputer y que.es para España.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="gran rv">Mañana, parte 3: lo que mejor no le conectas el primer día.</p>
+    <a class="boton rv" href="https://www.instagram.com/loopingproject/">Seguir a @loopingproject</a>
+    <p class="legal">Looping Project no está relacionado con Meta. Imágenes y vídeos de Muse: Meta. Guía actualizada el 10-dic-2026.</p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const doc = document.documentElement;
+  doc.classList.add('js');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // Si el capítulo que se está montando ya no se ve (la persona bajó rápido), el agente acaba al instante
+  let actual = null;
+  const fueraDeVista = (s) => { if (!s) return false; const r = s.getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight; };
+  const espera = (ms) => (actual && fueraDeVista(actual)) ? Promise.resolve() : new Promise((r) => setTimeout(r, ms));
+  let auto = !quieto;              // ¿la guía se hace sola?
+  let sonido = true, tocado = false;
+
+  /* ---- Sonido y vibración: solo si la persona lo activa o ya ha tocado la pantalla ---- */
+  let ac;
+  function tic(f = 1400, d = .03, v = .05) {
+    if (!sonido) return;
+    try {
+      if (!ac || ac.state !== 'running') return;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = f; g.gain.value = v;
+      g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d);
+      o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+    } catch (e) {}
+  }
+  const vibra = (ms = 8) => { if (tocado && navigator.vibrate) navigator.vibrate(ms); };
+  // Los navegadores no dejan sonar nada hasta el primer toque: ahí se abre el audio
+  const despierta = () => { tocado = true; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} };
+  ['pointerdown', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, despierta, { once: true, passive: true }));
+
+  /* ---- El agente ---- */
+  const ag = $('#agente'), boc = $('#bocadillo');
+  function situar(x, y) { ag.style.transform = `translate(${x}px,${y}px)`; }
+  situar(innerWidth - 40, innerHeight - 70);
+  async function ir(el, dx = .5, dy = .5) {
+    if (!auto) return;
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 40 || r.top > innerHeight - 20) return;
+    ag.classList.add('vivo');
+    situar(r.left + r.width * dx, r.top + r.height * dy);
+    await espera(560);
+  }
+  async function clic() { if (!auto) return; ag.classList.remove('clic'); void ag.offsetWidth; ag.classList.add('clic'); tic(); vibra(); await espera(180); }
+  async function di(texto, ms = 900) { if (!auto) return; boc.textContent = texto; ag.classList.add('habla'); await espera(ms); ag.classList.remove('habla'); }
+
+  /* ---- Escribir y revelar ---- */
+  async function escribe(el, vel = 26) {
+    const full = el.dataset.full ?? (el.dataset.full = el.textContent.trim());
+    if (!auto) { el.textContent = full; return; }
+    if (!el.hasAttribute('aria-label') && el.tagName === 'H2') el.setAttribute('aria-label', full);
+    el.textContent = ''; el.classList.add('caret');
+    const paso = Math.max(8, Math.min(vel, 700 / full.length));
+    for (let i = 1; i <= full.length; i++) {
+      el.textContent = full.slice(0, i);
+      if (i % 3 === 0) tic(2200, .012, .02);
+      await espera(paso);
+      if (!auto) { el.textContent = full; break; }
+    }
+    el.classList.remove('caret');
+  }
+  async function revela(el, ms = 140) { if (!el) return; el.classList.add('on'); if (auto) await espera(ms); }
+  function todo() {
+    $$('.rv').forEach((e) => e.classList.add('on'));
+    $$('[data-escribe]').forEach((e) => { if (e.dataset.full) e.textContent = e.dataset.full; e.classList.remove('caret'); });
+    $('#t1').textContent = 'Conecta Muse sin darle'; $('#t2').textContent = 'tu firma';
+    $('#t1').classList.remove('caret'); $('#t2').classList.remove('caret');
+    $('#titulo').classList.add('listo', 'tachada');
+    pintaRegla(99);
+    $$('#pasos li:not(.hilo)').forEach((l) => l.classList.add('hecho'));
+    const lis = $$('#pasos li:not(.hilo)'); $('#hilo').style.height = (lis[lis.length - 1].offsetTop + 10) + 'px';
+    ag.classList.remove('vivo');
+  }
+
+  /* ---- Permisos (interactivo) ---- */
+  const sL = $('#sw-leer'), sE = $('#sw-enviar'), ver = $('#veredicto');
+  const on = (b) => b.getAttribute('aria-checked') === 'true';
+  function pinta() {
+    const l = on(sL), e = on(sE);
+    ver.classList.toggle('aviso', e);
+    ver.textContent = e ? 'Ahora puede escribir a tu jefe con tu nombre. Solo lo frena un sí de dos segundos.'
+      : l ? 'Te ordena la bandeja. Tu firma se queda contigo.'
+      : 'Sin leer, no puede ordenarte nada. Para eso no hace falta conectarlo.';
+  }
+  const flip = (b) => { b.setAttribute('aria-checked', String(!on(b))); pinta(); };
+  [sL, sE].forEach((b) => b.addEventListener('click', () => { flip(b); vibra(); tic(); }));
+  $('#sw-mejorar').addEventListener('click', (e) => { flip(e.currentTarget); vibra(); tic(); });
+  pinta();
+
+  /* ---- Segmentado ---- */
+  const seg = $('#seg'), sa = $('#seg-a'), sb = $('#seg-b');
+  function ponSeg(der) { seg.classList.toggle('der', der); sa.setAttribute('aria-pressed', String(!der)); sb.setAttribute('aria-pressed', String(der)); }
+  sa.addEventListener('click', () => ponSeg(false));
+  sb.addEventListener('click', () => { ponSeg(true); vibra(); tic(); });
+
+  /* ---- La regla ---- */
+  const frase = [['Dale'], ['a'], ['Muse'], ['el'], ['permiso', 'k'], ['que'], ['pide'], ['el'], ['encargo.', 'k'], ['Para'], ['ordenar,'], ['mirar.', 'k'], ['Para'], ['enviar,'], ['ya'], ['lo'], ['decidirás'], ['tú', 'a'], ['cada'], ['vez.', 'a']];
+  const regla = $('#regla');
+  regla.innerHTML = frase.map(([w, c]) => `<span aria-hidden="true" class="${c || ''}">${w}</span>`).join(' ');
+  function pintaRegla(n) { $$('#regla span').forEach((s, i) => s.classList.toggle('luz', i < n)); }
+
+  /* ---- Preguntas ---- */
+  const cajas = $$('#check input'), cuenta = $('#cuenta');
+  cajas.forEach((c) => c.addEventListener('change', () => {
+    const n = cajas.filter((x) => x.checked).length; vibra(); tic(n === 5 ? 880 : 1400);
+    cuenta.textContent = n === 5 ? 'Cinco de cinco: ya sabes qué le das.' : n ? `${n} de 5 respondidas.` : '';
+  }));
+
+  /* ---- Coreografías por capítulo ---- */
+  const montajes = {
+    async portada(s) {
+      const t1 = $('#t1'), t2 = $('#t2'), h = $('#titulo');
+      t1.dataset.full = 'Conecta Muse sin darle'; t2.dataset.full = 'tu firma';
+      t1.textContent = ''; t2.textContent = '';
+      await espera(350);
+      await escribe(t1, 38); await escribe(t2, 60);
+      h.classList.add('listo');
+      await ir(t2, .5, .55); await clic(); h.classList.add('tachada'); tic(600, .12, .06); await espera(500);
+      for (const e of $$('.rv', s)) await revela(e, 160);
+      await di('Bajo contigo', 900);
+      situar(innerWidth - 40, innerHeight - 70);
+    },
+    async permisos(s) {
+      for (const e of $$('.paso, p.rv:not(.suave), .escena', s)) await revela(e, 120);
+      await escribe($('h2', s));
+      for (const e of $$('.perm, .veredicto, .suave', s)) await revela(e, 110);
+      await ir(sL, .86); await clic(); flip(sL); await di('Para ordenar, basta', 1100);
+      await ir(sE, .86); await clic(); flip(sE); await di('Mira el aviso', 1300);
+      await clic(); flip(sE); await di('Mejor, apagado', 900);
+      await di('Ahora prueba tú', 1000);
+    },
+    async regla(s) {
+      await revela($('.paso', s));
+      for (let i = 1; i <= frase.length; i++) { pintaRegla(i); if (!auto) break; await espera(110); }
+      if (!auto) pintaRegla(99);
+      for (const e of $$('p.rv', s)) await revela(e, 200);
+    },
+    async ajustes(s) {
+      await revela($('.paso', s)); await escribe($('h2', s)); await revela($('.ajustes', s), 300);
+      await ir(sb); await clic(); ponSeg(true); await di('Siempre', 700);
+      const m = $('#sw-mejorar'); await ir(m, .7); await clic(); flip(m); await di('Tú decides', 800);
+    },
+    async pasos(s) {
+      await revela($('.paso', s)); await escribe($('h2', s));
+      for (const e of $$('.marco, .pie-img', s)) await revela(e, 150);
+      const lis = $$('#pasos li:not(.hilo)'), hilo = $('#hilo');
+      for (const li of lis) {
+        await revela(li, 120);
+        await ir($('.n', li)); await clic(); li.classList.add('hecho');
+        hilo.style.height = (li.offsetTop + 10) + 'px';
+        if (auto) await espera(350);
+      }
+    },
+    async si(s) {
+      await revela($('.paso', s)); await escribe($('h2', s));
+      for (const e of $$('.escena, p.rv:not(.truco)', s)) await revela(e, 140);
+      const ops = $$('.op', s);
+      for (const o of ops) await revela(o, 90);
+      for (const o of [...ops].reverse()) { await ir(o, .85); o.classList.add('mira'); if (auto) await espera(160); o.classList.remove('mira'); }
+      await ir(ops[0], .85); await clic(); ops[0].classList.add('mejor'); await di('Una vez, y lo vuelvo a ver', 1300);
+      await revela($('.truco', s));
+    },
+    async revisa(s) {
+      await revela($('.paso', s)); await escribe($('h2', s));
+      for (const e of $$('.item, .ojo', s)) { await ir(e, .08, .3); await revela(e, 200); }
+    },
+    async preguntas(s) {
+      await revela($('.paso', s)); await escribe($('h2', s));
+      const tt = $('#tetoca'); await revela(tt, 200); await ir(tt, .06); await di('Te toca', 1400);
+      ag.classList.remove('vivo');
+      for (const e of $$('.pq', s)) await revela(e, 110);
+    },
+    async certeza(s) {
+      await revela($('.paso', s)); await escribe($('h2', s));
+      for (const e of $$('.cz, .fuentes', s)) await revela(e, 220);
+    },
+  };
+
+  /* Cola: un capítulo cada vez, en orden; lo que ya quedó atrás se completa al instante */
+  const hechos = new Set(); let cola = Promise.resolve();
+  function montar(s) {
+    const k = s.dataset.cap; if (hechos.has(k)) return; hechos.add(k);
+    cola = cola.then(async () => {
+      actual = s;
+      if (auto && !fueraDeVista(s)) { try { await montajes[k](s); } catch (e) {} }
+      actual = null;
+      $$('.rv', s).forEach((e) => e.classList.add('on'));
+      $$('[data-escribe]', s).forEach((e) => { if (e.dataset.full) e.textContent = e.dataset.full; e.classList.remove('caret'); });
+    });
+  }
+  if (auto) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) montar(e.target); }), { threshold: .2 });
+    $$('[data-cap]').forEach((s) => io.observe(s));
+    $$('.final .rv').forEach((e) => new IntersectionObserver(([x], o) => { if (x.isIntersecting) { e.classList.add('on'); o.disconnect(); } }).observe(e));
+  } else todo();
+
+  /* Vídeos: solo se reproducen a la vista */
+  $$('video').forEach((v) => new IntersectionObserver(([e]) => { if (e.isIntersecting && !quieto) v.play().catch(() => {}); else v.pause(); }, { threshold: .4 }).observe(v));
+
+  /* ---- 360: inclinación con el giroscopio, el ratón y el propio scroll ---- */
+  function inclina(x, y) {
+    doc.style.setProperty('--gx', Math.max(-1, Math.min(1, x)).toFixed(3));
+    doc.style.setProperty('--gy', Math.max(-1, Math.min(1, y)).toFixed(3));
+  }
+  if (!quieto) {
+    addEventListener('deviceorientation', (e) => { if (e.gamma != null) inclina(e.gamma / 30, (e.beta - 45) / 40); }, { passive: true });
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') inclina(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+  }
+  const prog = $('#progreso');
+  addEventListener('scroll', () => {
+    prog.style.setProperty('--p', (scrollY / Math.max(1, doc.scrollHeight - innerHeight)).toFixed(4));
+    if (!quieto) $$('.movil').forEach((m) => {
+      const r = m.getBoundingClientRect(); const c = (r.top + r.height / 2) / innerHeight - .5;
+      m.style.setProperty('--sx', (c * -14).toFixed(2)); m.style.setProperty('--sy', (c * 8).toFixed(2));
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
