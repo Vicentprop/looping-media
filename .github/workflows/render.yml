@@ -1,0 +1,99 @@
+name: render
+# Render de los Reels de Looping (24-dic-2026). Vive aquí, en el repositorio público, porque aquí los minutos de GitHub
+# Actions son gratis. En el privado (looping-contenido) cada render gastaba ~12 min del cupo de 2.000 al mes.
+# El código, los guiones y las releases siguen en looping-contenido: este workflow lo clona con CONTENIDO_TOKEN
+# (token de grano fino, solo para looping-contenido y looping-media) y devuelve allí el estado y los vídeos.
+# Lo lanza looping-contenido/.github/workflows/render.yml (repository_dispatch «render»), o a mano con workflow_dispatch.
+# Ojo: los registros de este repositorio son públicos. No imprimas aquí nada privado.
+on:
+  repository_dispatch:
+    types: [render]
+  workflow_dispatch:
+    inputs:
+      slugs: { description: 'Carpetas de las piezas (instagram/piezas/<slug>), separadas por espacios', required: true }
+      voz_nueva: { description: 'Rehacer la voz aunque haya una que casa con el texto (gasta una voz de Gemini)', type: boolean, default: false }
+permissions:
+  contents: read
+concurrency: { group: render, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40   # 8-dic: + robot ∞ (~7 min en GitHub para 40 s)
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      GH_TOKEN: ${{ secrets.CONTENIDO_TOKEN }}
+      GH_REPO: Vicentprop/looping-contenido
+      REPO_CONTENIDO: Vicentprop/looping-contenido
+      SLUGS: ${{ github.event.client_payload.slugs || github.event.inputs.slugs }}
+      VOZ_NUEVA: ${{ github.event.client_payload.voz_nueva || github.event.inputs.voz_nueva }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: Vicentprop/looping-contenido, token: '${{ secrets.CONTENIDO_TOKEN }}', ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: instagram/voz/requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: whisper-small }
+      - run: npm ci && pip install -q -r instagram/voz/requirements.txt
+      - name: Piezas a producir
+        id: piezas
+        run: |
+          lista=""
+          for s in $SLUGS; do
+            s=$(basename "$s")
+            case "$s" in *[!A-Za-z0-9._-]*) echo "slug raro, lo salto: $s"; continue;; esac
+            [ -f "instagram/piezas/$s/guion.json" ] && lista="$lista instagram/piezas/$s" || echo "$s: no hay guion.json"
+          done
+          echo "lista=$lista" >> $GITHUB_OUTPUT
+      # Voz primero: la voz que ya está en la release (de voz.yml o de un render anterior). producir.js solo la usa si
+      # su huella casa con el guion de ahora; si no, hace otra.
+      - name: Voz ya hecha
+        if: ${{ env.VOZ_NUEVA != 'true' }}
+        env:
+          LISTA: ${{ steps.piezas.outputs.lista }}
+        run: |
+          for p in $LISTA; do
+            s=$(basename "$p")
+            gh release download "pieza-$s" -p voz.wav -p tiempos.json -D "$p" --clobber 2>/dev/null && echo "$s: voz de la release" || echo "$s: sin voz en la release"
+          done
+      - name: Producir
+        env:
+          LISTA: ${{ steps.piezas.outputs.lista }}
+        run: |
+          fallo=0
+          for p in $LISTA; do node instagram/scripts/producir.js "$p" || fallo=1; done
+          exit $fallo
+      - name: Guardar vídeos en releases (para publicar)
+        if: always()
+        env:
+          LISTA: ${{ steps.piezas.outputs.lista }}
+        run: |
+          for p in $LISTA; do
+            [ -f "$p/reel.mp4" ] || continue
+            s=$(basename "$p")
+            gh release upload "pieza-$s" "$p/reel.mp4" --clobber 2>/dev/null \
+              || gh release create "pieza-$s" "$p/reel.mp4" --title "$s" --notes "Reel generado automáticamente"
+            [ -f "$p/historia.mp4" ] && gh release upload "pieza-$s" "$p/historia.mp4" --clobber || true
+            [ -f "$p/portada-ig.jpg" ] && gh release upload "pieza-$s" "$p/portada-ig.jpg" --clobber || true
+            [ -f "$p/voz.wav" ] && [ -f "$p/tiempos.json" ] && gh release upload "pieza-$s" "$p/voz.wav" "$p/tiempos.json" --clobber || true
+          done
+      # Sin upload-artifact: en un repositorio público los artefactos los puede bajar cualquiera. El vídeo va a la release.
+      - name: Guardar estado
+        if: always()
+        run: |
+          git config user.name "looping-bot" && git config user.email "looping-bot@users.noreply.github.com"
+          git add instagram/piezas/*/estado.json config/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "estado: producción [skip ci]" && git pull --rebase -q -X theirs && git push)
+      - name: Regenerar el índice de piezas
+        if: always()
+        continue-on-error: true
+        run: |
+          git rebase --abort 2>/dev/null || true
+          node instagram/scripts/indice.js
+          git add instagram/piezas/INDICE.md instagram/archivo/INDICE.md 2>/dev/null || true
+          git diff --cached --quiet || (git commit -qm "índice de piezas [skip ci]" && git pull --rebase -q && git push -q)
